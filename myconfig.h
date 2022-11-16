@@ -4,16 +4,17 @@
  *  The local config is in the '.gitignore' file, which helps to keep details secret.
  */
 
+#define WDT_TIMEOUT 60  // has to be more than 2
 
 /* Give the camera a name for the web interface */
-#define CAM_NAME "ESP32 camera server"
+#define CAM_NAME "Ceklok camera server"
 
 /*
  * Give the network name
- * It will be used as the hostname in ST modes
- * This is the name the camera will advertise on the network (mdns) for services and OTA
- */
-#define MDNS_NAME "esp32-cam"
+   * It will be used as the hostname in ST modes
+   * This is the name the camera will advertise on the network (mdns) for services and OTA
+   */
+#define MDNS_NAME "ceklok-cam"
 
 /*
  *    WiFi Settings
@@ -22,7 +23,7 @@
  *    just replace your ssid and password in the line below.
  */
 
-struct station stationList[] = {{"Melukis Senja","lalalaakusayangsekalidoraemon01788682308", true}};
+struct station stationList[] = {{"ceklok-smk-1234-1472", "ceklok-smk-1234-1472", true}};
 
 /*
  * You can extend the stationList[] above with additional SSID+Password pairs
@@ -47,7 +48,7 @@ struct station stationList[] = {{"ssid1", "pass1", true},
 /*
  * If defined: URL_HOSTNAME will be used in place of the IP address in internal URL's
  */
-// #define URL_HOSTNAME "esp32-cam"
+// #define URL_HOSTNAME "ceklok-cam"
 
 /*
  * Static network settings for client mode
@@ -57,7 +58,7 @@ struct station stationList[] = {{"ssid1", "pass1", true},
  */
 // warning - IP addresses must be separated with commas (,) and not decimals (.)
 // #define ST_IP      192,168,0,123
-// #define ST_GATEWAY 192,168,0,2
+// #define ST_GATEWAY 192,168,0,1
 // #define ST_NETMASK 255,255,255,0
 // One or two DNS servers can be supplied, only the NTP code currently uses them
 // #define ST_DNS1 192,168,0,2
@@ -69,7 +70,7 @@ struct station stationList[] = {{"ssid1", "pass1", true},
  *  Uncomment to enable AP mode;
  *
  */
-// #define WIFI_AP_ENABLE
+#define WIFI_AP_ENABLE
 
 /*  AP Mode Notes:
  *
@@ -93,21 +94,21 @@ struct station stationList[] = {{"ssid1", "pass1", true},
  *  Port numbers for WebUI and Stream, defaults to 80 and 81.
  *  Uncomment and edit as appropriate
  */
-// #define HTTP_PORT 80
-// #define STREAM_PORT 81
+#define HTTP_PORT 80
+#define STREAM_PORT 81
 
 /*
  * Wifi Watchdog defines how long we spend waiting for a connection before retrying,
  * and how often we check to see if we are still connected, milliseconds
  * You may wish to increase this if your WiFi is slow at conencting.
  */
-// #define WIFI_WATCHDOG 15000
+#define WIFI_WATCHDOG 15000
 
 /*
  * Over The Air firmware updates can be disabled by uncommenting the folowing line
  * When enabled the device will advertise itself using the MDNS_NAME defined above
  */
-// #define NO_OTA
+#define NO_OTA
 
 /*
  * OTA can be password protected to prevent the device being hijacked
@@ -133,7 +134,7 @@ struct station stationList[] = {{"ssid1", "pass1", true},
  */
 // Initial Reslolution, default SVGA
 // available values are: FRAMESIZE_[THUMB|QQVGA|HQVGA|QVGA|CIF|HVGA|VGA|SVGA|XGA|HD|SXGA|UXGA] + [FHD|QXGA] for 3Mp Sensors; eg ov3660
-// #define DEFAULT_RESOLUTION FRAMESIZE_SVGA
+#define DEFAULT_RESOLUTION FRAMESIZE_QVGA
 
 // Hardware Horizontal Mirror, 0 or 1 (overrides default board setting)
 // #define H_MIRROR 0
@@ -163,7 +164,7 @@ struct station stationList[] = {{"ssid1", "pass1", true},
 
 // Define the startup lamp power setting (as a percentage, defaults to 0%)
 // Saved (SPIFFS) user settings will override this
-// #define LAMP_DEFAULT 0
+#define LAMP_DEFAULT 0
 
 // Assume the module used has a SPIFFS/LittleFS partition, and use that for persistent setting storage
 // Uncomment to disable this this, the controls will still be shown in the UI but are inoperative.
@@ -194,4 +195,29 @@ struct station stationList[] = {{"ssid1", "pass1", true},
 // The post-initialisation (runtime) value can be set and edited by the user in the UI
 // For clone modules that have camera module and SPIFFS startup issues try setting
 // this very low (start at 2MHZ and increase):
-// #define XCLK_FREQ_MHZ 2
+#define XCLK_FREQ_MHZ 20
+
+#define DEFAULT_QUALITY 10      // 10 to 63
+#define DEFAULT_BRIGHTNESS 0      // -2 to 2
+#define DEFAULT_CONTRAST 0        // -2 to 2
+#define DEFAULT_SATURATION 0      // -2 to 2
+#define DEFAULT_SPECIAL_EFFECT 0  // 0 to 6 (0 - No Effect, 1 - Negative, 2 - Grayscale, 3 - Red Tint, 4 - Green Tint, 5 - Blue Tint, 6 - Sepia)
+#define DEFAULT_WHITEBAL 1        // aka 'awb' in the UI; 0 = disable , 1 = enable
+#define DEFAULT_AWB_GAIN 1        // 0 = disable , 1 = enable
+#define DEFAULT_WB_MODE 0         // 0 to 4 - if awb_gain enabled (0 - Auto, 1 - Sunny, 2 - Cloudy, 3 - Office, 4 - Home)
+#define DEFAULT_EXPOSURE_CTRL 1   // 0 = disable , 1 = enable
+#define DEFAULT_AEC2 1            // 0 = disable , 1 = enable
+#define DEFAULT_AE_LEVEL 0        // -2 to 2
+#define DEFAULT_AEC_VALUE 300     // 0 to 1200
+#define DEFAULT_GAIN_CTRL 1       // 0 = disable , 1 = enable
+#define DEFAULT_AGC_GAIN 0        // 0 to 30
+#define DEFAULT_GAINCEILING 2  // 0 to 6
+#define DEFAULT_BPC 1             // 0 = disable , 1 = enable
+#define DEFAULT_WPC 1             // 0 = disable , 1 = enable
+#define DEFAULT_RAW_GMA 1         // 0 = disable , 1 = enable
+#define DEFAULT_LENC 1            // 0 = disable , 1 = enable
+#define DEFAULT_HMIRROR 0         // 0 = disable , 1 = enable
+#define DEFAULT_VFLIP 0           // 0 = disable , 1 = enable
+#define DEFAULT_DCW 1             // 0 = disable , 1 = enable
+#define DEFAULT_COLORBAR 0        // 0 = disable , 1 = enable
+#define DEFAULT_DCW 0  // Downsize EN
