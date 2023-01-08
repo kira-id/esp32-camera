@@ -4,6 +4,8 @@
  *  The local config is in the '.gitignore' file, which helps to keep details secret.
  */
 
+#define PUBLIC_ID "1234"
+
 #define WDT_TIMEOUT 60  // has to be more than 2
 
 /* Give the camera a name for the web interface */
@@ -16,6 +18,8 @@
    */
 #define MDNS_NAME "ceklok-cam"
 
+#define HOTSPOT_SSID "ceklok-smk-cam-" PUBLIC_ID "-1472"
+
 /*
  *    WiFi Settings
  *
@@ -23,7 +27,7 @@
  *    just replace your ssid and password in the line below.
  */
 
-struct station stationList[] = {{"ceklok-smk-1234-1472", "ceklok-smk-1234-1472", true}};
+struct station stationList[] = {{HOTSPOT_SSID, HOTSPOT_SSID, true}};
 
 /*
  * You can extend the stationList[] above with additional SSID+Password pairs
@@ -134,7 +138,7 @@ struct station stationList[] = {{"ssid1", "pass1", true},
  */
 // Initial Reslolution, default SVGA
 // available values are: FRAMESIZE_[THUMB|QQVGA|HQVGA|QVGA|CIF|HVGA|VGA|SVGA|XGA|HD|SXGA|UXGA] + [FHD|QXGA] for 3Mp Sensors; eg ov3660
-#define DEFAULT_RESOLUTION FRAMESIZE_QVGA
+#define DEFAULT_RESOLUTION FRAMESIZE_QQVGA
 
 // Hardware Horizontal Mirror, 0 or 1 (overrides default board setting)
 // #define H_MIRROR 0
