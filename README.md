@@ -1,8 +1,8 @@
-# ESP32-CAM Web Server: A Practical, User-Friendly Webcam Solution
+# ESP32-CAM Web Server: Simple, Practical Webcam Solution
 
 ## Why This Repository?
 
-This repository provides a **practical, user-friendly webcam solution** for ESP32-CAM modules, particularly the AI-THINKER board. It is designed for users who want a simple, reliable way to set up a webcam without dealing with complex configurations or unnecessary features.
+This repository provides a **simple, practical webcam solution** for ESP32-CAM modules, particularly the AI-THINKER board. It is designed for users who want a straightforward way to set up a webcam without dealing with complex configurations or unnecessary features.
 
 The original ESP32 Camera example from Espressif was focused on face recognition and was difficult to modify. This project strips away those features, simplifies the setup, and adds practical functionality like lamp control, rotation, and a standalone stream viewer.
 
